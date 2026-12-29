@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+[project]
+name = "creditloom"
+version = "0.1.1"
+description = "Local asset catalog with production credit sheets and immutable editions"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+readme = "README.md"
+authors = [{name="Creditloom contributors"}]
+dependencies = []
+[project.scripts]
+creditloom = "creditloom.__main__:run"
+[tool.setuptools]
+packages = ["creditloom"]
+[tool.setuptools.package-data]
+creditloom = ["style.css"]

@@ -1,0 +1,15 @@
+# Data model and future increments
+
+Local Python HTTP server plus SQLite, with one DB connection per request. No cloud routes, analytics, service worker, JavaScript build, or browser storage dependency. The source media stays in place. The browser is a local UI; it is not a remote collaboration service.
+
+**roots and locations** model collection names and paths relative to a named source. An inventory walk, including postscan missing state, is one BEGIN IMMEDIATE transaction, including root-name and canonical path checks before registration. Concurrent writers cannot validate stale identities. Non-overlapping sources are enforced on scan/rebind; path counts are distinct even for older overlapping collections. Version 2 migration adds an active flag, preserving old data and locked JSON. Explicit retirement keeps history and marks locations inactive. New edition locking stops while legacy overlaps need repair. Unreadable roots/files cause rollback, not silent erasure. Symbolic links and unsupported files are ignored. **assets** key exact bytes and store descriptive notes with an optimistic revision. Renaming or moving a file retains its record; replacement bytes never inherit a credit. Metadata applies to bytes globally; if two copies have different grant terms, record only terms that apply to the intended use or maintain separate catalogs.
+
+**projects and uses** form a many-to-many relationship with a specific placement and stable, nonreused placement ID. **editions** store an immutable (through the application, not tamper-proof against DB editors) JSON manifest after validating notes and verifying actual local file bytes. Diff compares placements by ID; deleting and re-adding is two different placements. Digests and notes, but not private catalog paths, are exported. CSV cells with formula-leading prefixes are neutralized. A backup is a SQLite backup API snapshot and refuses to overwrite.
+
+**Capacity/limits:** file reads are streamed in 1 MiB chunks. Every scan rehashes all supported files; full verifications are synchronous. The asset index paginates at 45 and only loads bounded raster previews. A scan holds the write transaction: edit later if another scan is writing. No strong snapshot of an externally mutating filesystem is possible; keep sources stable during scanning/locking. No user-defined SQL. Substring search is not an indexed full-text search and can be slow in large catalogs. Lock only on a trusted machine: local apps that can read this DB can edit it. The built-in server binds to 127.0.0.1, checks Host, uses per-process POST form tokens and serves only validated previews, not a general file server.
+
+**Expansion plan:**
+1. Optional FTS5 schema migration with substring-search fallback and golden portability fixtures.
+2. Queued incremental rescans with progress/cancel and an explicit full-content audit mode; preserve current rollback guarantees.
+3. Opt-in per-placement credit overrides and source-evidence attachments. Preserve immutable, versioned manifest compatibility.
+4. Package native Windows/macOS launchers after signed-platform smoke and dynamic accessibility checks. No untested platform claims.
