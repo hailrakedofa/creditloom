@@ -12,3 +12,14 @@
 
 **Not verified:** native Windows/macOS launchers or packaged executables, Firefox/Safari, a human screen-reader pass, multi-gigabyte real media performance, real removable drives/network mounts and production use. No claims about legal clearance, media authenticity or backup integrity. Creditloom does not export source media. A large scan can temporarily hold the database writer; other edits may need repeating after it finishes.
 
+## Long production identifiers · December 31, 2026
+
+The original browser run exercised a long **asset title**, not a collection name, folder path or cue-sheet placement. Add this optional Playwright regression to the ordinary acceptance run:
+
+```sh
+python tests/browser_reflow.py --browser /path/to/chromium --out ./screenshots
+```
+
+It indexes a real synthetic folder through the form, creates a project and a placement, then checks the asset index, source register, retirement confirmation, and working cue sheet at 320, 390, 430, 431, 768, 790, 791 and 1280 CSS pixels. It checks the complete path, collection title, placement ID and credit against their rendered text bounds; checks three keyboard-visible focus indicators; and cancels retirement without changing the original. Screenshots are optional and are taken at 320 and 1280 px. The correction wraps long text rather than hiding overflow.
+
+Against the preceding 0.1.1 candidate, ordinary records on six routes at 320/390/768/1280 were pixel-identical in Linux Chromium. Current and locked TXT, CSV and JSON exports also remained byte-identical to the previous candidate through both the local HTTP and CLI entry points. The same 1,800-path synthetic scan and the Python 3.12 and 3.13 suites passed before/after or on both interpreters, respectively. These are regression checks, not a production throughput or cross-browser claim.
